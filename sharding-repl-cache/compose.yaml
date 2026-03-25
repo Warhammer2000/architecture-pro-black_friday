@@ -1,0 +1,162 @@
+name: sharding-repl-cache
+
+services:
+  configSrv1:
+    image: mongo:latest
+    container_name: configSrv1
+    restart: always
+    ports:
+      - "27017:27017"
+    networks:
+      - app-network
+    volumes:
+      - config-data1:/data/db
+    command: mongod --configsvr --replSet config_server --port 27017
+
+  configSrv2:
+    image: mongo:latest
+    container_name: configSrv2
+    restart: always
+    networks:
+      - app-network
+    volumes:
+      - config-data2:/data/db
+    command: mongod --configsvr --replSet config_server --port 27017
+
+  configSrv3:
+    image: mongo:latest
+    container_name: configSrv3
+    restart: always
+    networks:
+      - app-network
+    volumes:
+      - config-data3:/data/db
+    command: mongod --configsvr --replSet config_server --port 27017
+
+  shard1-1:
+    image: mongo:latest
+    container_name: shard1-1
+    restart: always
+    ports:
+      - "27018:27018"
+    networks:
+      - app-network
+    volumes:
+      - shard1-data1:/data/db
+    command: mongod --shardsvr --replSet shard1 --port 27018
+
+  shard1-2:
+    image: mongo:latest
+    container_name: shard1-2
+    restart: always
+    networks:
+      - app-network
+    volumes:
+      - shard1-data2:/data/db
+    command: mongod --shardsvr --replSet shard1 --port 27018
+
+  shard1-3:
+    image: mongo:latest
+    container_name: shard1-3
+    restart: always
+    networks:
+      - app-network
+    volumes:
+      - shard1-data3:/data/db
+    command: mongod --shardsvr --replSet shard1 --port 27018
+
+  shard2-1:
+    image: mongo:latest
+    container_name: shard2-1
+    restart: always
+    ports:
+      - "27019:27019"
+    networks:
+      - app-network
+    volumes:
+      - shard2-data1:/data/db
+    command: mongod --shardsvr --replSet shard2 --port 27019
+
+  shard2-2:
+    image: mongo:latest
+    container_name: shard2-2
+    restart: always
+    networks:
+      - app-network
+    volumes:
+      - shard2-data2:/data/db
+    command: mongod --shardsvr --replSet shard2 --port 27019
+
+  shard2-3:
+    image: mongo:latest
+    container_name: shard2-3
+    restart: always
+    networks:
+      - app-network
+    volumes:
+      - shard2-data3:/data/db
+    command: mongod --shardsvr --replSet shard2 --port 27019
+
+  mongos_router:
+    image: mongo:latest
+    container_name: mongos_router
+    restart: always
+    ports:
+      - "27020:27017"
+    networks:
+      - app-network
+    command: >
+      mongos --configdb config_server/configSrv1:27017,configSrv2:27017,configSrv3:27017
+      --port 27017 --bind_ip_all
+    depends_on:
+      - configSrv1
+      - configSrv2
+      - configSrv3
+      - shard1-1
+      - shard1-2
+      - shard1-3
+      - shard2-1
+      - shard2-2
+      - shard2-3
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+    volumes:
+      - redis-data:/data
+
+  pymongo_api:
+    container_name: pymongo_api
+    image: kazhem/pymongo_api:1.0.0
+    depends_on:
+      - mongos_router
+      - redis
+    ports:
+      - 8080:8080
+    environment:
+      MONGODB_URL: "mongodb://mongos_router:27017"
+      MONGODB_DATABASE_NAME: "somedb"
+      REDIS_URL: "redis://redis:6379"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  config-data1:
+  config-data2:
+  config-data3:
+  shard1-data1:
+  shard1-data2:
+  shard1-data3:
+  shard2-data1:
+  shard2-data2:
+  shard2-data3:
+  redis-data:
