@@ -1,0 +1,435 @@
+<mxfile host="draw.io" modified="2026-03-25T12:00:00.000Z" agent="draw.io" version="24.6.4" type="device">
+  <diagram name="1. Шардирование" id="d1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="d1_title" value="Вариант 1: Шардирование (2 шарда)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="350" y="20" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_app" value="pymongo-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="290" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_mongos" value="mongos_router" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="290" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_config" value="configSrv" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="140" width="110" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_s1" value="shard1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="380" width="110" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_s2" value="shard2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="710" y="380" width="110" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d1_app" target="d1_mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d1_mongos" target="d1_config">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d1_mongos" target="d1_s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1_e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d1_mongos" target="d1_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2. Шардирование + Репликация" id="d2">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="d2_title" value="Вариант 2: Шардирование + Репликация (3 реплики на шард)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="300" y="10" width="550" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_app" value="pymongo-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="320" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_mongos" value="mongos_router" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="320" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_cfg_group" value="Config Server RS (config_server)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="540" y="50" width="400" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_cfg1" value="configSrv1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d2_cfg_group">
+          <mxGeometry x="20" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_cfg2" value="configSrv2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d2_cfg_group">
+          <mxGeometry x="150" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_cfg3" value="configSrv3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d2_cfg_group">
+          <mxGeometry x="280" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_s1_group" value="Shard1 RS (shard1)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="540" y="220" width="400" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_s11" value="shard1-1&#xa;(primary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d2_s1_group">
+          <mxGeometry x="20" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_s12" value="shard1-2&#xa;(secondary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d2_s1_group">
+          <mxGeometry x="150" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_s13" value="shard1-3&#xa;(secondary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d2_s1_group">
+          <mxGeometry x="280" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_s2_group" value="Shard2 RS (shard2)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="540" y="400" width="400" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_s21" value="shard2-1&#xa;(primary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d2_s2_group">
+          <mxGeometry x="20" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_s22" value="shard2-2&#xa;(secondary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d2_s2_group">
+          <mxGeometry x="150" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_s23" value="shard2-3&#xa;(secondary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d2_s2_group">
+          <mxGeometry x="280" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d2_app" target="d2_mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d2_mongos" target="d2_cfg_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d2_mongos" target="d2_s1_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2_e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d2_mongos" target="d2_s2_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3. Шардирование + Репликация + Кеш" id="d3">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="d3_title" value="Вариант 3: Шардирование + Репликация + Redis-кеш" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="320" y="10" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_app" value="pymongo-api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="320" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_redis" value="Redis" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="150" width="100" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_mongos" value="mongos_router" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="280" y="320" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_cfg_group" value="Config Server RS (config_server)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="540" y="50" width="400" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_cfg1" value="configSrv1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d3_cfg_group">
+          <mxGeometry x="20" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_cfg2" value="configSrv2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d3_cfg_group">
+          <mxGeometry x="150" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_cfg3" value="configSrv3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d3_cfg_group">
+          <mxGeometry x="280" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_s1_group" value="Shard1 RS (shard1)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="540" y="220" width="400" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_s11" value="shard1-1&#xa;(primary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d3_s1_group">
+          <mxGeometry x="20" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_s12" value="shard1-2&#xa;(secondary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d3_s1_group">
+          <mxGeometry x="150" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_s13" value="shard1-3&#xa;(secondary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d3_s1_group">
+          <mxGeometry x="280" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_s2_group" value="Shard2 RS (shard2)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="540" y="400" width="400" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_s21" value="shard2-1&#xa;(primary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d3_s2_group">
+          <mxGeometry x="20" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_s22" value="shard2-2&#xa;(secondary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d3_s2_group">
+          <mxGeometry x="150" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_s23" value="shard2-3&#xa;(secondary)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d3_s2_group">
+          <mxGeometry x="280" y="35" width="100" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_e0" value="cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="d3_app" target="d3_redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d3_app" target="d3_mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d3_mongos" target="d3_cfg_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d3_mongos" target="d3_s1_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3_e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d3_mongos" target="d3_s2_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="4. Service Discovery + API Gateway" id="d4">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="d4_title" value="Вариант 4: + API Gateway + Consul (Service Discovery)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="380" y="10" width="480" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_client" value="Client" style="shape=actor;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="360" width="50" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_gw" value="API Gateway&#xa;(Nginx/Kong)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="350" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_consul" value="Consul&#xa;(Service Discovery)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="170" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_app1" value="pymongo-api-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="290" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_app2" value="pymongo-api-2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="360" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_app3" value="pymongo-api-N" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="430" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_redis" value="Redis" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="150" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_mongos" value="mongos_router" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="350" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_cfg_group" value="Config Server RS" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="840" y="60" width="400" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_cfg1" value="configSrv1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d4_cfg_group">
+          <mxGeometry x="20" y="30" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_cfg2" value="configSrv2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d4_cfg_group">
+          <mxGeometry x="150" y="30" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_cfg3" value="configSrv3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d4_cfg_group">
+          <mxGeometry x="280" y="30" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_s1_group" value="Shard1 RS" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="840" y="220" width="400" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_s11" value="shard1-1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d4_s1_group">
+          <mxGeometry x="20" y="30" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_s12" value="shard1-2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d4_s1_group">
+          <mxGeometry x="150" y="30" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_s13" value="shard1-3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d4_s1_group">
+          <mxGeometry x="280" y="30" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_s2_group" value="Shard2 RS" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="840" y="380" width="400" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_s21" value="shard2-1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d4_s2_group">
+          <mxGeometry x="20" y="30" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_s22" value="shard2-2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d4_s2_group">
+          <mxGeometry x="150" y="30" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_s23" value="shard2-3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d4_s2_group">
+          <mxGeometry x="280" y="30" width="100" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_ec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d4_client" target="d4_gw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_eg1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d4_gw" target="d4_app1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_eg2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d4_gw" target="d4_app2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_eg3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;" edge="1" parent="1" source="d4_gw" target="d4_app3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_eco1" value="register" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#666666;" edge="1" parent="1" source="d4_app1" target="d4_consul">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_eco2" value="register" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#666666;" edge="1" parent="1" source="d4_app2" target="d4_consul">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_eco3" value="discover" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#666666;" edge="1" parent="1" source="d4_gw" target="d4_consul">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_er1" value="cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="d4_app1" target="d4_redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_er2" value="cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="d4_app2" target="d4_redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_em1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d4_app1" target="d4_mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_em2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d4_app2" target="d4_mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_emc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d4_mongos" target="d4_cfg_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_ems1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d4_mongos" target="d4_s1_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4_ems2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d4_mongos" target="d4_s2_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="5. CDN" id="d5">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="d5_title" value="Вариант 5 (итоговый): + CDN для статического контента" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="380" y="10" width="480" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_user1" value="Пользователи&#xa;(Москва)" style="shape=actor;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="20" y="220" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_user2" value="Пользователи&#xa;(Екатеринбург)" style="shape=actor;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="20" y="380" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_user3" value="Пользователи&#xa;(Калининград)" style="shape=actor;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="20" y="540" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_cdn1" value="CDN&#xa;(Москва)" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#56a5b0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="200" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_cdn2" value="CDN&#xa;(Екатеринбург)" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#56a5b0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="360" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_cdn3" value="CDN&#xa;(Калининград)" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#56a5b0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="520" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_origin" value="Origin Server&#xa;(статика)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#56a5b0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="80" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_gw" value="API Gateway&#xa;(Nginx/Kong)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="370" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_consul" value="Consul" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="200" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_app1" value="pymongo-api-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="320" width="120" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_app2" value="pymongo-api-2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="385" width="120" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_app3" value="pymongo-api-N" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="450" width="120" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_redis" value="Redis" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="180" width="90" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_mongos" value="mongos_router" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="780" y="370" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_cfg_group" value="Config Server RS" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="60" width="400" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_cfg1" value="configSrv1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d5_cfg_group">
+          <mxGeometry x="20" y="28" width="100" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_cfg2" value="configSrv2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d5_cfg_group">
+          <mxGeometry x="150" y="28" width="100" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_cfg3" value="configSrv3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="d5_cfg_group">
+          <mxGeometry x="280" y="28" width="100" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_s1_group" value="Shard1 RS" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="210" width="400" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_s11" value="shard1-1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d5_s1_group">
+          <mxGeometry x="20" y="28" width="100" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_s12" value="shard1-2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d5_s1_group">
+          <mxGeometry x="150" y="28" width="100" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_s13" value="shard1-3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d5_s1_group">
+          <mxGeometry x="280" y="28" width="100" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_s2_group" value="Shard2 RS" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 8;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;verticalAlign=top;align=center;spacingTop=5;container=1;collapsible=0;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="360" width="400" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_s21" value="shard2-1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d5_s2_group">
+          <mxGeometry x="20" y="28" width="100" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_s22" value="shard2-2" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d5_s2_group">
+          <mxGeometry x="150" y="28" width="100" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_s23" value="shard2-3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="d5_s2_group">
+          <mxGeometry x="280" y="28" width="100" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_eu1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_user1" target="d5_cdn1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_eu2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_user2" target="d5_cdn2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_eu3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_user3" target="d5_cdn3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_eco1" value="static miss" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#56a5b0;" edge="1" parent="1" source="d5_cdn1" target="d5_origin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_eco2" value="static miss" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#56a5b0;" edge="1" parent="1" source="d5_cdn2" target="d5_origin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_eco3" value="static miss" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#56a5b0;" edge="1" parent="1" source="d5_cdn3" target="d5_origin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_ecdn_gw1" value="dynamic" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_cdn1" target="d5_gw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_ecdn_gw2" value="dynamic" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_cdn2" target="d5_gw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_ecdn_gw3" value="dynamic" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_cdn3" target="d5_gw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_egw_co" value="discover" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#666666;" edge="1" parent="1" source="d5_gw" target="d5_consul">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_egw1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_gw" target="d5_app1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_egw2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_gw" target="d5_app2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_egw3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;" edge="1" parent="1" source="d5_gw" target="d5_app3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_ear1" value="cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeColor=#b85450;" edge="1" parent="1" source="d5_app1" target="d5_redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_eam1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_app1" target="d5_mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_eam2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_app2" target="d5_mongos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_emcfg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_mongos" target="d5_cfg_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_ems1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_mongos" target="d5_s1_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5_ems2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="d5_mongos" target="d5_s2_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
